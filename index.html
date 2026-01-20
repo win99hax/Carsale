@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Sale - รถมือสองราคาพิเศษ</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-car"></i>
+                    <span>CarSale</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home">หน้าแรก</a></li>
+                    <li><a href="#cars">รถยนต์</a></li>
+                    <li><a href="#promotion">โปรโมชั่น</a></li>
+                    <li><a href="#contact">ติดต่อ</a></li>
+                    <li><a href="login.html" class="nav-login">เข้าสู่ระบบ</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="title-main">รถมือสองคุณภาพ</span>
+                <span class="title-sub">ราคาพิเศษ ลดสูงสุด 50%</span>
+            </h1>
+            <p class="hero-description">คัดสรรรถยนต์มือสองสภาพดีเยี่ยม พร้อมโปรโมชั่นสุดพิเศษเฉพาะวันนี้</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary">ดูรถทั้งหมด</button>
+                <button class="btn btn-secondary">โปรโมชั่นพิเศษ</button>
+            </div>
+        </div>
+        <div class="hero-car">
+            <div class="car-animation">
+                <div class="car-body">
+                    <i class="fas fa-car-side"></i>
+                </div>
+                <div class="car-wheels">
+                    <div class="wheel wheel-front"></div>
+                    <div class="wheel wheel-back"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotion Banner -->
+    <section class="promotion-banner">
+        <div class="banner-content">
+            <div class="promo-item">
+                <i class="fas fa-percentage"></i>
+                <span>ลดสูงสุด 50%</span>
+            </div>
+            <div class="promo-item">
+                <i class="fas fa-shield-alt"></i>
+                <span>ประกันภัยฟรี 1 ปี</span>
+            </div>
+            <div class="promo-item">
+                <i class="fas fa-tools"></i>
+                <span>บริการฟรี 3 ครั้ง</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cars Section -->
+    <section id="cars" class="cars-section">
+        <div class="container">
+            <h2 class="section-title">รถยนต์มือสองโปรโมชั่นพิเศษ</h2>
+            <div class="cars-grid">
+                <!-- Car 1 -->
+                <div class="car-card">
+                    <div class="car-image">
+                        <img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?w=400" alt="Toyota Camry">
+                        <div class="discount-badge">-30%</div>
+                    </div>
+                    <div class="car-info">
+                        <h3>Toyota Camry 2020</h3>
+                        <div class="car-details">
+                            <span><i class="fas fa-tachometer-alt"></i> 25,000 กม.</span>
+                            <span><i class="fas fa-gas-pump"></i> เบนซิน</span>
+                        </div>
+                        <div class="car-price">
+                            <span class="old-price">฿1,200,000</span>
+                            <span class="new-price">฿840,000</span>
+                        </div>
+                        <button class="btn btn-car">ดูรายละเอียด</button>
+                    </div>
+                </div>
+
+                <!-- Car 2 -->
+                <div class="car-card">
+                    <div class="car-image">
+                        <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=400" alt="Honda Civic">
+                        <div class="discount-badge">-25%</div>
+                    </div>
+                    <div class="car-info">
+                        <h3>Honda Civic 2019</h3>
+                        <div class="car-details">
+                            <span><i class="fas fa-tachometer-alt"></i> 18,000 กม.</span>
+                            <span><i class="fas fa-gas-pump"></i> เบนซิน</span>
+                        </div>
+                        <div class="car-price">
+                            <span class="old-price">฿980,000</span>
+                            <span class="new-price">฿735,000</span>
+                        </div>
+                        <button class="btn btn-car">ดูรายละเอียด</button>
+                    </div>
+                </div>
+
+                <!-- Car 3 -->
+                <div class="car-card">
+                    <div class="car-image">
+                        <img src="https://images.unsplash.com/photo-1549398817-9f9c4d9e9b9b?w=400" alt="Mazda 3">
+                        <div class="discount-badge">-35%</div>
+                    </div>
+                    <div class="car-info">
+                        <h3>Mazda 3 2021</h3>
+                        <div class="car-details">
+                            <span><i class="fas fa-tachometer-alt"></i> 12,000 กม.</span>
+                            <span><i class="fas fa-gas-pump"></i> เบนซิน</span>
+                        </div>
+                        <div class="car-price">
+                            <span class="old-price">฿850,000</span>
+                            <span class="new-price">฿552,500</span>
+                        </div>
+                        <button class="btn btn-car">ดูรายละเอียด</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title">ทำไมต้องเลือกเรา</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>รับประกันคุณภาพ</h3>
+                    <p>รถทุกคันผ่านการตรวจสอบสภาพ พร้อมรับประกันเครื่องยนต์ 1 ปี</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>จัดไฟแนนซ์</h3>
+                    <p>อนุมัติง่าย ดอกเบี้ยพิเศษ ผ่อนสบายๆ เริ่มต้นเพียง 8,000 บาท/เดือน</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3>แลกเปลี่ยนรถ</h3>
+                    <p>รับเทิร์นรถเก่าทุกรุ่น ราคาดี พร้อมบริการจดทะเบียน</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">ติดต่อเรา</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>02-123-4567</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>099-123-4567</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@carsale.co.th</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>กรุงเทพมหานคร</span>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <input type="text" placeholder="ชื่อ-นามสกุล" required>
+                        <input type="tel" placeholder="เบอร์โทรศัพท์" required>
+                        <input type="email" placeholder="อีเมล" required>
+                        <textarea placeholder="ข้อความ" rows="4" required></textarea>
+                        <button type="submit" class="btn btn-primary">ส่งข้อความ</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-car"></i>
+                        <span>CarSale</span>
+                    </div>
+                    <p>รถมือสองคุณภาพ ราคาพิเศษ พร้อมบริการหลังการขายที่ดีที่สุด</p>
+                </div>
+                <div class="footer-section">
+                    <h4>ลิงก์ด่วน</h4>
+                    <ul>
+                        <li><a href="#home">หน้าแรก</a></li>
+                        <li><a href="#cars">รถยนต์</a></li>
+                        <li><a href="#promotion">โปรโมชั่น</a></li>
+                        <li><a href="#contact">ติดต่อ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>ติดตามเรา</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-line"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CarSale. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

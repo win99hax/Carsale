@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เพิ่มรถ - CarSale</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .add-car-container {
+            min-height: 100vh;
+            background: #f5f6fa;
+            padding: 2rem 0;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title {
+            font-size: 2rem;
+            margin: 0;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .breadcrumb a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .add-car-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .add-car-form {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .form-section-title {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e74c3c;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: 'Kanit', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #e74c3c;
+            box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .image-upload {
+            border: 2px dashed #e0e0e0;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .image-upload:hover {
+            border-color: #e74c3c;
+            background: rgba(231, 76, 60, 0.05);
+        }
+
+        .image-upload-icon {
+            font-size: 3rem;
+            color: #999;
+            margin-bottom: 1rem;
+        }
+
+        .image-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .preview-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+        }
+
+        .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .preview-remove {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(231, 76, 60, 0.9);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #e74c3c, #f39c12);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #e74c3c;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="page-header">
+        <div class="header-content">
+            <div>
+                <h1 class="header-title">เพิ่มรถยนต์</h1>
+                <div class="breadcrumb">
+                    <a href="dashboard.html">แผงควบคุม</a>
+                    <span>/</span>
+                    <span>เพิ่มรถยนต์</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="add-car-container">
+        <div class="add-car-content">
+            <form class="add-car-form" id="addCarForm">
+                <!-- ข้อมูลพื้นฐาน -->
+                <div class="form-section">
+                    <h2 class="form-section-title">ข้อมูลพื้นฐาน</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="carBrand">ยี่ห้อ *</label>
+                            <select class="form-select" id="carBrand" required>
+                                <option value="">เลือกยี่ห้อ</option>
+                                <option value="Toyota">Toyota</option>
+                                <option value="Honda">Honda</option>
+                                <option value="Mazda">Mazda</option>
+                                <option value="Nissan">Nissan</option>
+                                <option value="Mitsubishi">Mitsubishi</option>
+                                <option value="Isuzu">Isuzu</option>
+                                <option value="Ford">Ford</option>
+                                <option value="BMW">BMW</option>
+                                <option value="Mercedes-Benz">Mercedes-Benz</option>
+                                <option value="Audi">Audi</option>
+                                <option value="อื่นๆ">อื่นๆ</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="carModel">รุ่น *</label>
+                            <input type="text" class="form-input" id="carModel" placeholder="เช่น Camry, Civic, 3" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="carYear">ปี *</label>
+                            <input type="number" class="form-input" id="carYear" min="1990" max="2024" placeholder="เช่น 2020" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="carPrice">ราคา (บาท) *</label>
+                            <input type="number" class="form-input" id="carPrice" min="0" placeholder="เช่น 850000" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- รายละเอียดรถ -->
+                <div class="form-section">
+                    <h2 class="form-section-title">รายละเอียดรถ</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="carMileage">เลขไมล์ (กม.) *</label>
+                            <input type="number" class="form-input" id="carMileage" min="0" placeholder="เช่น 25000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="carFuel">ชนิดเชื้อเพลิง *</label>
+                            <select class="form-select" id="carFuel" required>
+                                <option value="">เลือกชนิดเชื้อเพลิง</option>
+                                <option value="เบนซิน">เบนซิน</option>
+                                <option value="ดีเซล">ดีเซล</option>
+                                <option value="ไฮบริด">ไฮบริด</option>
+                                <option value="ไฟฟ้า">ไฟฟ้า</option>
+                                <option value="LPG/NGV">LPG/NGV</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="carTransmission">เกียร์ *</label>
+                            <select class="form-select" id="carTransmission" required>
+                                <option value="">เลือกเกียร์</option>
+                                <option value="อัตโนมัติ">อัตโนมัติ</option>
+                                <option value="ธรรมดา">ธรรมดา</option>
+                                <option value="CVT">CVT</option>
+                                <option value="DCT">DCT</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="carColor">สี *</label>
+                            <input type="text" class="form-input" id="carColor" placeholder="เช่น ขาว, ดำ, เทา" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- อุปกรณ์เสริม -->
+                <div class="form-section">
+                    <h2 class="form-section-title">อุปกรณ์เสริม</h2>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="abs" value="ABS">
+                            <label for="abs">ABS</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="airbag" value="Airbag">
+                            <label for="airbag">Airbag</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="gps" value="GPS">
+                            <label for="gps">GPS</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="camera" value="กล้องถอยหลัง">
+                            <label for="camera">กล้องถอยหลัง</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="parking" value="เซ็นเซอร์จอดรถ">
+                            <label for="parking">เซ็นเซอร์จอดรถ</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="bluetooth" value="Bluetooth">
+                            <label for="bluetooth">Bluetooth</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="cruise" value="Cruise Control">
+                            <label for="cruise">Cruise Control</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="keyless" value="Keyless">
+                            <label for="keyless">Keyless</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- รูปภาพ -->
+                <div class="form-section">
+                    <h2 class="form-section-title">รูปภาพ</h2>
+                    <div class="image-upload" onclick="document.getElementById('carImages').click()">
+                        <div class="image-upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <p>คลิกเพื่ออัปโหลดรูปภาพ</p>
+                        <p style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">รองรับไฟล์ JPG, PNG (สูงสุด 5MB)</p>
+                        <input type="file" id="carImages" multiple accept="image/*" style="display: none;">
+                    </div>
+                    <div class="image-preview" id="imagePreview"></div>
+                </div>
+
+                <!-- รายละเอียดเพิ่มเติม -->
+                <div class="form-section">
+                    <h2 class="form-section-title">รายละเอียดเพิ่มเติม</h2>
+                    <div class="form-group">
+                        <label for="carDescription">คำอธิบาย</label>
+                        <textarea class="form-textarea" id="carDescription" placeholder="บรรยายรถยนต์เพิ่มเติม เช่น สภาพรถ ประวัติการใช้งาน จุดเด่น เป็นต้น"></textarea>
+                    </div>
+                </div>
+
+                <!-- การติดต่อ -->
+                <div class="form-section">
+                    <h2 class="form-section-title">ข้อมูลการติดต่อ</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="contactName">ชื่อผู้ติดต่อ *</label>
+                            <input type="text" class="form-input" id="contactName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactPhone">เบอร์โทรศัพท์ *</label>
+                            <input type="tel" class="form-input" id="contactPhone" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="window.location.href='dashboard.html'">
+                        <i class="fas fa-times"></i>
+                        ยกเลิก
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        บันทึกข้อมูล
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Image upload handling
+        let uploadedImages = [];
+        
+        document.getElementById('carImages').addEventListener('change', function(e) {
+            const files = Array.from(e.target.files);
+            const preview = document.getElementById('imagePreview');
+            
+            files.forEach(file => {
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const imageId = Date.now() + Math.random();
+                        uploadedImages.push({
+                            id: imageId,
+                            url: e.target.result,
+                            name: file.name
+                        });
+                        
+                        const previewItem = document.createElement('div');
+                        previewItem.className = 'preview-item';
+                        previewItem.innerHTML = `
+                            <img src="${e.target.result}" alt="${file.name}">
+                            <button type="button" class="preview-remove" onclick="removeImage(${imageId})">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        `;
+                        preview.appendChild(previewItem);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        });
+
+        function removeImage(imageId) {
+            uploadedImages = uploadedImages.filter(img => img.id !== imageId);
+            const preview = document.getElementById('imagePreview');
+            preview.innerHTML = '';
+            uploadedImages.forEach(img => {
+                const previewItem = document.createElement('div');
+                previewItem.className = 'preview-item';
+                previewItem.innerHTML = `
+                    <img src="${img.url}" alt="${img.name}">
+                    <button type="button" class="preview-remove" onclick="removeImage(${img.id})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                preview.appendChild(previewItem);
+            });
+        }
+
+        // Form submission
+        document.getElementById('addCarForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!app.currentUser) {
+                app.showNotification('กรุณาเข้าสู่ระบบก่อนเพิ่มรถ', 'error');
+                return;
+            }
+
+            // Get form data
+            const formData = {
+                id: Date.now().toString(),
+                userId: app.currentUser.userId,
+                brand: document.getElementById('carBrand').value,
+                model: document.getElementById('carModel').value,
+                year: document.getElementById('carYear').value,
+                price: parseInt(document.getElementById('carPrice').value),
+                mileage: parseInt(document.getElementById('carMileage').value),
+                fuel: document.getElementById('carFuel').value,
+                transmission: document.getElementById('carTransmission').value,
+                color: document.getElementById('carColor').value,
+                description: document.getElementById('carDescription').value,
+                contactName: document.getElementById('contactName').value,
+                contactPhone: document.getElementById('contactPhone').value,
+                images: uploadedImages,
+                features: [],
+                status: 'active',
+                views: 0,
+                createdAt: new Date().toISOString()
+            };
+
+            // Get selected features
+            document.querySelectorAll('.checkbox-item input:checked').forEach(checkbox => {
+                formData.features.push(checkbox.value);
+            });
+
+            // Generate car name
+            formData.name = `${formData.brand} ${formData.model} ${formData.year}`;
+
+            // Set default image if none uploaded
+            if (formData.images.length === 0) {
+                formData.images = [{
+                    id: 'default',
+                    url: 'https://via.placeholder.com/400x300',
+                    name: 'default'
+                }];
+            }
+
+            // Save to localStorage
+            const userCars = JSON.parse(localStorage.getItem('userCars') || '[]');
+            userCars.push(formData);
+            localStorage.setItem('userCars', JSON.stringify(userCars));
+
+            // Also add to main cars list
+            const allCars = JSON.parse(localStorage.getItem('cars') || '[]');
+            allCars.push(formData);
+            localStorage.setItem('cars', JSON.stringify(allCars));
+
+            app.showNotification('เพิ่มรถยนต์สำเร็จ!', 'success');
+            
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 2000);
+        });
+
+        // Load user data
+        window.addEventListener('load', function() {
+            if (app.currentUser) {
+                document.getElementById('contactName').value = app.currentUser.fullName;
+                // You could also load phone if stored
+            }
+        });
+    </script>
+</body>
+</html>
